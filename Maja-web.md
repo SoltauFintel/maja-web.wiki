@@ -20,4 +20,4 @@ The default log level is warning. You can set the log level using the env var "L
 
 # Application configuration
 
-Maja-web uses the AppConfig.properties file for configuration. If it cannot access "AppConfig.properties" (development!) it tries "/AppConfig.properties" (production in Docker container!). The file "/AppConfig.properties" within the Docker container is usually mapped to a file on the host. The config is usually used for database and auth. You can access the config using the "config" variable of type AppConfig within AbstractWebApp.
+Maja-web uses the **AppConfig.properties** file for configuration. If it cannot access "AppConfig.properties" (development!) it tries "/AppConfig.properties" (production in Docker container!). The file "/AppConfig.properties" within the Docker container is usually mapped to a file on the host. The config is usually used for database and auth. You can access the config using the **"config"** variable of type **AppConfig** within AbstractWebApp.
