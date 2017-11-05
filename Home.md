@@ -1,3 +1,1 @@
-Home
-
-[Maja-web](Maja-web)
+Go to [Maja](Maja-framework)
