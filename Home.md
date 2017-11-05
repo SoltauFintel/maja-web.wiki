@@ -1,1 +1,1 @@
-Go to [Maja](Maja-framework)
+[Maja](Maja-framework_de)
