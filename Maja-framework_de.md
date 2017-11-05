@@ -222,22 +222,22 @@ Wir brauchen aus -$$TODO- folgende Ordner bzw. Dateien:
 - web/sbadmin2
 - templates/login.html ist die Startseite wenn man noch nicht angemeldet ist und sieht so aus:
 
-	#parse("/templates/master.html")
-	#@master()
-	
-	<div class="row"><div class="col-lg-12">
-	
-		<h1 class="page-header">Tankstellen</h1>
-	
-		<p style="padding-top: 1em;">Bitte melden Sie sich an.</p>
-		<p style="padding-top: 1em; width: 270px;">
-			<a href="/login/facebook" class="btn btn-block btn-social btn-facebook">
-			<i class="fa fa-facebook"></i> Anmelden mit Facebook</a>
-		</p>
-	
-	</div></div>
-	
-	#end
+		#parse("/templates/master.html")
+		#@master()
+		
+		<div class="row"><div class="col-lg-12">
+		
+			<h1 class="page-header">Tankstellen</h1>
+		
+			<p style="padding-top: 1em;">Bitte melden Sie sich an.</p>
+			<p style="padding-top: 1em; width: 270px;">
+				<a href="/login/facebook" class="btn btn-block btn-social btn-facebook">
+				<i class="fa fa-facebook"></i> Anmelden mit Facebook</a>
+			</p>
+		
+		</div></div>
+		
+		#end
 
 Durch Hinzufügen von
 	
