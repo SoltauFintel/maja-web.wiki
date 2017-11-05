@@ -24,7 +24,9 @@ Maja Web Apps laufen gewöhnlich produktiv auf einem Linux Server (z.B. domainfac
 - Persistenz: [MongoDB](https://www.mongodb.com) (eine dokumentenorientierte NoSQL Datenbank) (mit [Morphia](http://mongodb.github.io/morphia))
 - Cache: [Redis](https://redis.io) (eine In-Memory Key-Value Datenbank) (mit [Jedis](https://github.com/xetorthio/jedis))
 
-Statt einer klassischen Dokumentation beschreibe ich nun die Entwicklung einer Web App mit Maja. Unsere erste Web App "tankstellen" soll einen Facebook-Login inkl. Remember-Me-Funktion anbieten. Dafür wird auch die MongoDB benötigt. Die Beispiel-App soll Tankstellennummern und -bezeichnungen verwalten. Die Sourcefiles der fertigen tankstellen-App ist unter -$$TODO- einzusehen.
+## Maja Entwicklung erklärt
+
+Statt einer klassischen Dokumentation beschreibe ich nun die Entwicklung einer Web App mit Maja. Unsere erste Web App "tankstellen" soll einen Facebook-Login inkl. Remember-Me-Funktion anbieten. Dafür wird auch die MongoDB benötigt. Die Beispiel-App soll Tankstellennummern und -bezeichnungen verwalten. Die Sourcefiles der fertigen tankstellen-App sind unter -$$TODO- einzusehen.
 
 Vorbedingungen:
 - Kenntnisse bzgl. Java 8, Gradle, Eclipse
@@ -58,6 +60,15 @@ aus einem bereits vorhandenen Project in das neue Project. In der build.xml träg
 - imagename = RegistryHost + ":" + RegistryPort + "/" + Name des Projects
 
 Die anderen Einstellungen sind gewöhnlich für jedes Project gleich; müssen also nur einmalig eingegeben werden.
+
+Maja wird übrigens mittels [Jitpack](http://jitpack.io) eingebunden. Coole Sache! Mir als Framework-Autor erspart es das Deployment auf MavenCentral.
+
+		dependencies {
+			compile 'com.github.SoltauFintel:maja-auth-mongo:0.1.1'
+		// ...
+		repositories {
+			maven { url 'https://jitpack.io' }
+		// ...
 
 Nun ist der Buildbefehl eclipse auszuführen (welcher alle JARs lädt) und das Java Project zu refreshen.
 
