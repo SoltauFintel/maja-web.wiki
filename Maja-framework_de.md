@@ -264,7 +264,7 @@ in TankstellenApp verzweigt der Aufruf von [http://localhost:8008](http://localh
 
 ## Facebook-Login
 
-Damit keine eigene Benutzerverwaltung entwickelt werden musste und Benutzer sich nicht ständig für jede App registrieren müssen, wurde ein Facebook-Login in Maja implementiert. Ebenso ein Google-Login für Leute, die nicht auf Facebook sind. Die Logintechnik basiert auf **Scribejava**, was das **OAuth-Protokoll** implementiert. Für jede Web App muss man im Developer Center von [Facebook](https://developers.facebook.com) (bzw. [Google](https://developers.google.com)) eine App und deren Development/Production-URLs anlegen. Die Einrichtung ist jedes Mal ein wenig tricky, da die Bedienung nicht sooo einfach ist (viele Menüs und Informationen). Ergebnis der Einrichtung ist jeweils ein Key und ein Secret.
+Damit keine eigene Benutzerverwaltung entwickelt werden musste und Benutzer sich nicht ständig für jede App registrieren müssen, wurde ein Facebook-Login in Maja implementiert. Ebenso ein Google-Login für Leute, die nicht auf Facebook sind. Die Logintechnik basiert auf **Scribejava**, was das **OAuth-Protokoll** implementiert. Für jede Web App muss man im Developer Center von [Facebook](https://developers.facebook.com) (bzw. [Google API Console](https://console.developers.google.com)) eine App und deren Development/Production-URLs anlegen. Die [Einrichtung](Facebook-login_de) ist jedes Mal ein wenig tricky, da die Bedienung nicht sooo einfach ist (viele Menüs und Informationen). Ergebnis der Einrichtung ist jeweils eine App-ID (Key) und ein App-Geheimcode (Secret).
 
 Für Facebook sind diese Angaben in der AppConfig.properties notwendig:
 
@@ -290,29 +290,89 @@ Maja-auth ist so gebaut, dass wenn eine Seite X angefordert wird und man nicht e
 
 ## Index
 
-Ab hier UNDER CONSTRUCTION / außerdem fehlt die Tankstellen-Beispiel-App noch auf github
+### Vorbereitungen
 
-Zu der Klasse github.soltaufintel.tankstellen.pages.Index wird im templates Ordner die Datei index.html angelegt. index.html basiert auf master.html. Die Index-Klasse erbt von Action. In ihrer execute() Methode werden die Daten per DAO geladen und mittels put() ans Template übergeben. Die Index-Klasse wird in der routes() Methode der TankstellenApp-Klasse mittels
+Zu Beginn ist die TankstellenApp-Klasse um folgende Methode zu erweitern:
+
+	public static String getUserId(Request req) {
+		String userId = AuthPlugin.getUserId(req.session());
+		if (userId == null || userId.isEmpty()) {
+			throw new RuntimeException("User Id ist leer!"); // Programmschutz
+		}
+		return userId;
+	}
+
+In der AppConfig.properties ist noch development=true einzutragen. Auf dem Webserver ist dieser Wert dann auf false zu setzen.
+
+Und die TankstelleDAO benötigt folgenden Code:
+
+	public List<Tankstelle> findByUser(String userId) {
+		List<Tankstelle> list = ds.createQuery(Tankstelle.class).field("userId").equal(userId).asList();
+		list.sort((a,b) -> a.getBezeichnung().toLowerCase().compareTo(b.getBezeichnung().toLowerCase()));
+		return list;
+	}
+
+### Index-Klasse und index.html
+
+Zu der Klasse github.soltaufintel.tankstellen**.pages.Index** wird im templates Ordner die Datei **index.html** angelegt. Die HTML-Datei zu einer Action muss immer im templates Ordner liegen, den Klassennamen in Kleinbuchstaben und die Endung .html haben.
+
+	#parse("/templates/master.html")
+	#@master()
+	<div class="row"><div class="col-lg-12">
+		<h1 class="page-header">Tankstellen</h1>
+		<table class="table table-striped">
+			#foreach($ta in $tankstellen)
+				<tr>
+					<td>
+						<a href="tankstelle/$ta.url">$T.esc($ta.bezeichnung)</a>
+					</td>
+					<td>
+						$ta.nummer
+					</td>
+				</tr>
+			#end
+		</table>
+	</div></div>
+	#end
+
+Die Index-Klasse erbt von Action. In ihrer execute() Methode werden die Daten per DAO geladen und mittels put() ans Template übergeben.
+
+	public class Index extends Action {
+		protected void execute() {
+			String userId = TankstellenApp.getUserId(req);
+			TankstelleDAO dao = new TankstelleDAO(TankstellenApp.database);
+			List<Tankstelle> tankstellen = dao.findByUser(userId);
+			put("tankstellen", tankstellen);
+		}
+	}
+
+### routes Eintrag
+
+Die Index-Klasse wird in der routes() Methode der TankstellenApp-Klasse mittels
 
 		_get("/", Index.class);
  
- eingebunden.
+eingebunden.
+
+### Login testen und die Option auth
+
+Wenn die Indexseite fertig ist, kann auch der Facebook-Login getestet werden. Und ebenso die Abmelden Funktion. Der Login lässt sich mit dem AppConfig-Parameter auth=false deaktivieren. Dies ist für den In-Production-Mode natürlich nicht zu empfehlen.
 
 ## Neu
 
-Ähnlich verhält es sich für die Neu-Funktion. Zu der Neu-Klasse, die von Action erbt, gibt es eine neu.html Datei. routes wird so erweitert:
+Ähnlich verhält es sich für die Neu-Funktion. Zu der Neu-Klasse, die von Action erbt und nur eine leere Methode enthält, gibt es eine neu.html Datei. routes wird so erweitert:
 
 		_get("/neu", Neu.class);
 		_get("/speichern", Speichern.class);
 
-Wenn der Anwender auf den Submit-Button klickt, wird die URL "/speichern" aufgerufen. Die Speichern-Klasse erbt lediglich von ActionBase und in ihrer run() Methode werden die Daten aus req (=Request) geholt, validiert und in die Datenbank geschrieben. Anschließend wird ein Redirect auf die Index-Page durchgeführt.
+Wenn der Anwender auf den Submit-Button klickt, wird die URL "/speichern" aufgerufen. Die Speichern-Klasse erbt lediglich von ActionBase und in ihrer run() Methode werden die Daten mittels req.queryParams("feldname") geholt, validiert und in die Datenbank geschrieben. Anschließend wird ein Redirect auf die Index-Page durchgeführt.
 
 		res.redirect("/");
 		return "";
 
 ## Bearbeiten
 
-Die Bearbeiten-Funktionalität besteht ebenfalls aus eine Action-Klasse Bearbeiten und einer ActionBase-Klasse BearbeitenSpeichern. Die URL enthalten hier aber dem Platzhalter :id für den Tankstellen Primary Key.
+Die Bearbeiten-Funktionalität besteht ebenfalls aus eine Action-Klasse Bearbeiten und einer ActionBase-Klasse BearbeitenSpeichern. Die URL enthalten hier aber den Platzhalter :id für den Tankstellen Primary Key.
 
 		_get("/tankstelle/:id", Bearbeiten.class);
 		_get("/tankstellespeichern/:id", BearbeitenSpeichern.class);
@@ -321,7 +381,7 @@ Die URL kann nach der Id noch den Tankstellennamen enthalten. Wir erhalten so ei
 
 ## Löschen
 
-		_get("/loeschen/:id", Bearbeiten.class);
+		_get("/loeschen/:id", Loeschen.class);
 
 Die Löschen Funktion erbt einfach von ActionBase. In ihrer run() Methode wird geprüft, ob die Tankstelle mit der Id gelöscht werden darf, das Objekt gemerkt und dann aus der DB gelöscht. In der GUI erfolgt vor dem Löschen keine Sicherheitsabfrage. Es ist moderner dann auf der Index-Page einen "Löschen rückgängig" Button anzubieten. Dafür ist das zuvor gemerkte Objekt.
 
