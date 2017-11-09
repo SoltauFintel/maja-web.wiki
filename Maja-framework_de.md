@@ -307,8 +307,10 @@ In der AppConfig.properties ist noch development=true einzutragen. Auf dem Webse
 Und die TankstelleDAO benötigt folgenden Code:
 
 	public List<Tankstelle> findByUser(String userId) {
-		List<Tankstelle> list = ds.createQuery(Tankstelle.class).field("userId").equal(userId).asList();
-		list.sort((a,b) -> a.getBezeichnung().toLowerCase().compareTo(b.getBezeichnung().toLowerCase()));
+		List<Tankstelle> list = ds.createQuery(Tankstelle.class)
+			.field("userId").equal(userId).asList();
+		list.sort((a,b) -> a.getBezeichnung().toLowerCase()
+			.compareTo(b.getBezeichnung().toLowerCase()));
 		return list;
 	}
 
@@ -322,14 +324,14 @@ Zu der Klasse github.soltaufintel.tankstellen**.pages.Index** wird im templates 
 		<h1 class="page-header">Tankstellen</h1>
 		<table class="table table-striped">
 			#foreach($ta in $tankstellen)
-				<tr>
-					<td>
-						<a href="tankstelle/$ta.url">$T.esc($ta.bezeichnung)</a>
-					</td>
-					<td>
-						$ta.nummer
-					</td>
-				</tr>
+			<tr>
+			 <td>
+				<a href="tankstelle/$ta.url">$T.esc($ta.bezeichnung)</a>
+			 </td>
+			 <td>
+				$ta.nummer
+			 </td>
+			</tr>
 			#end
 		</table>
 	</div></div>
@@ -386,6 +388,8 @@ Die URL kann nach der Id noch den Tankstellennamen enthalten. Wir erhalten so ei
 Die Löschen Funktion erbt einfach von ActionBase. In ihrer run() Methode wird geprüft, ob die Tankstelle mit der Id gelöscht werden darf, das Objekt gemerkt und dann aus der DB gelöscht. In der GUI erfolgt vor dem Löschen keine Sicherheitsabfrage. Es ist moderner dann auf der Index-Page einen "Löschen rückgängig" Button anzubieten. Dafür ist das zuvor gemerkte Objekt.
 
 ## Erstmalige Installation
+
+ab hier UNDER CONSTRUCTION
 
 Auf dem Production-Server ist in einem neuen Ordner tankstellen die Datei AppConfig.properties anzulegen. Man kann dafür bspw. den Editor nano verwenden.
 
