@@ -13,7 +13,7 @@ Maja ist ein schlankes, modulares, modernes Web Framework und bringt die Sachen 
 - Persistenz
 - Cache
 
-Maja Web Apps laufen gewöhnlich produktiv auf einem Linux Server (z.B. domainfactory Jiffybox) als **Docker Container**. Die Web Apps sind also eher klein, haben also Microservice Größe. Das Aktualisieren einer produktiven Maja Web App geht schnell und einfach (2 Klicks und unter 1 Minute). Die Entwicklung erfolgt mittels der **Eclipse** IDE (z.B. mit Version Mars.2) auf einem Windows 10 PC. O.g. Features werden mit den folgenden Technologien realisiert:
+Maja Web Apps laufen gewÃ¶hnlich produktiv auf einem Linux Server (z.B. domainfactory Jiffybox) als **Docker Container**. Die Web Apps sind also eher klein, haben also Microservice GrÃ¶ÃŸe. Das Aktualisieren einer produktiven Maja Web App geht schnell und einfach (2 Klicks und unter 1 Minute). Die Entwicklung erfolgt mittels der **Eclipse** IDE (z.B. mit Version Mars.2) auf einem Windows 10 PC. O.g. Features werden mit den folgenden Technologien realisiert:
 
 - Basis Framework: [Spark](http://sparkjava.com)
 - Templates: Apache Velocity
@@ -24,9 +24,9 @@ Maja Web Apps laufen gewöhnlich produktiv auf einem Linux Server (z.B. domainfac
 - Persistenz: [MongoDB](https://www.mongodb.com) (eine dokumentenorientierte NoSQL Datenbank) (mit [Morphia](http://mongodb.github.io/morphia))
 - Cache: [Redis](https://redis.io) (eine In-Memory Key-Value Datenbank) (mit [Jedis](https://github.com/xetorthio/jedis))
 
-## Maja Entwicklung erklärt
+## Maja Entwicklung erklÃ¤rt
 
-Statt einer klassischen Dokumentation beschreibe ich nun die Entwicklung einer Web App mit Maja. Unsere erste Web App "tankstellen" soll einen Facebook-Login inkl. Remember-Me-Funktion anbieten. Dafür wird auch die MongoDB benötigt. Die Beispiel-App soll Tankstellennummern und -bezeichnungen verwalten. Die Sourcefiles der fertigen tankstellen-App sind unter -$$TODO- einzusehen.
+Statt einer klassischen Dokumentation beschreibe ich nun die Entwicklung einer Web App mit Maja. Unsere erste Web App "tankstellen" soll einen Facebook-Login inkl. Remember-Me-Funktion anbieten. DafÃ¼r wird auch die MongoDB benÃ¶tigt. Die Beispiel-App soll Tankstellennummern und -bezeichnungen verwalten. Die Sourcefiles der fertigen tankstellen-App sind unter -$$TODO- einzusehen.
 
 Vorbedingungen:
 - Kenntnisse bzgl. Java 8, Gradle, Eclipse
@@ -36,32 +36,32 @@ Von mir verwendete Versionen: Java=8(121), Gradle=3.3, Eclipse=4.5.2, Docker=1.1
 
 ## Server
 
-Als Server kann man sich bspw. bei [domainfactory](https://www.df.eu) eine Jiffybox (2 Cores kosten ohne SSD 20 EUR im Monat) besorgen (zzgl. Web Domain). Dort hat man (im Vergleich zu einfacheren Webhostinglösungen) root-Rechte und kann somit Java-Programme ausführen. Eigentlich braucht man auf der Jiffybox nur **Docker** zu installieren. Alles andere läuft jeweils als Docker Container. Auf dem Server läuft ein Container des registry:2.5 Images. In diese private **Registry** kann man Docker Images hochladen. Als Webserver auf Port 80 empfiehlt sich übrigens **nginx**. Die Maja Web Apps laufen auf eigenen Ports. Man kann aber im nginx sehr einfach eine Subdomain für jede App einrichten und erspart sich so die Portangabe in der URL.
+Als Server kann man sich bspw. bei [domainfactory](https://www.df.eu) eine Jiffybox (2 Cores kosten ohne SSD 20 EUR im Monat) besorgen (zzgl. Web Domain). Dort hat man (im Vergleich zu einfacheren WebhostinglÃ¶sungen) root-Rechte und kann somit Java-Programme ausfÃ¼hren. Eigentlich braucht man auf der Jiffybox nur **Docker** zu installieren. Alles andere lÃ¤uft jeweils als Docker Container. Auf dem Server lÃ¤uft ein Container des registry:2.5 Images. In diese private **Registry** kann man Docker Images hochladen. Als Webserver auf Port 80 empfiehlt sich Ã¼brigens **nginx**. Die Maja Web Apps laufen auf eigenen Ports. Man kann aber im nginx sehr einfach eine Subdomain fÃ¼r jede App einrichten und erspart sich so die Portangabe in der URL.
 
-Lokal benötigt man eine Docker Installation. Docker muss gestartet sein, damit Docker Images gebaut werden können.
+Lokal benÃ¶tigt man eine Docker Installation. Docker muss gestartet sein, damit Docker Images gebaut werden kÃ¶nnen.
 
-Die Einrichtung der Jiffybox, der Docker Installationen samt registry und nginx würde den Rahmen dieser Anleitung sprengen. Domainfactory bzw. Docker bieten aber Anleitungen im Web an. Ich empfehle Ubuntu 14 für die Jiffybox. Ältere Linux Distributionen sind bzgl. Docker problematisch.
+Die Einrichtung der Jiffybox, der Docker Installationen samt registry und nginx wÃ¼rde den Rahmen dieser Anleitung sprengen. Domainfactory bzw. Docker bieten aber Anleitungen im Web an. Ich empfehle Ubuntu 14 fÃ¼r die Jiffybox. Ã„ltere Linux Distributionen sind bzgl. Docker problematisch.
 
 ## Neues Java Project
 
-Es wird im Eclipse in der Java Perspective ein neues normales Java Project mit Source Folder src/main/java angelegt. Unter 'Window > Preferences > Java > Build Path > Source folder name' kann man übrigens src/main/java eingeben, damit jedes neue Eclipse Project automatisch diesen Source Folder erhält.
+Es wird im Eclipse in der Java Perspective ein neues normales Java Project mit Source Folder src/main/java angelegt. Unter 'Window > Preferences > Java > Build Path > Source folder name' kann man Ã¼brigens src/main/java eingeben, damit jedes neue Eclipse Project automatisch diesen Source Folder erhÃ¤lt.
 
-Als Ausgangslage für den **Buildprozess** kopiert man die Dateien
+Als Ausgangslage fÃ¼r den **Buildprozess** kopiert man die Dateien
 
 - build.gradle,
 - build.xml und
 - gradlew.bat sowie den
 - gradle Ordner
 
-aus einem bereits vorhandenen Project in das neue Project. In der build.xml trägt man in Zeile 2 den name ein (Name des Projects). In der build.gradle sind ein paar Einstellungen vorzunehmen:
+aus einem bereits vorhandenen Project in das neue Project. In der build.xml trÃ¤gt man in Zeile 2 den name ein (Name des Projects). In der build.gradle sind ein paar Einstellungen vorzunehmen:
 
 - mainClassName = vollqualifizierter Klassenname der main-Klasse
-- ports im docker Abschnitt, bspw. 8008 (Wenn man das vergisst gibt es später seltsame Fehler.)
+- ports im docker Abschnitt, bspw. 8008 (Wenn man das vergisst gibt es spÃ¤ter seltsame Fehler.)
 - imagename = RegistryHost + ":" + RegistryPort + "/" + Name des Projects
 
-Die anderen Einstellungen sind gewöhnlich für jedes Project gleich; müssen also nur einmalig eingegeben werden.
+Die anderen Einstellungen sind gewÃ¶hnlich fÃ¼r jedes Project gleich; mÃ¼ssen also nur einmalig eingegeben werden.
 
-Maja wird übrigens mittels [Jitpack](http://jitpack.io) eingebunden. Coole Sache! Mir als Framework-Autor erspart es das Deployment auf MavenCentral.
+Maja wird Ã¼brigens mittels [Jitpack](http://jitpack.io) eingebunden. Coole Sache! Mir als Framework-Autor erspart es das Deployment auf MavenCentral.
 
 		dependencies {
 			compile 'com.github.SoltauFintel:maja-auth-mongo:0.1.1'
@@ -70,7 +70,7 @@ Maja wird übrigens mittels [Jitpack](http://jitpack.io) eingebunden. Coole Sache
 			maven { url 'https://jitpack.io' }
 		// ...
 
-Nun ist der Buildbefehl eclipse auszuführen (welcher alle JARs lädt) und das Java Project zu refreshen.
+Nun ist der Buildbefehl eclipse auszufÃ¼hren (welcher alle JARs lÃ¤dt) und das Java Project zu refreshen.
 
 ## App-Klasse schreiben und Anwendung starten
 
@@ -92,21 +92,21 @@ Es wird nun im Sourcefolder die Klasse github.soltaufintel.tankstellen.Tankstell
 		}
 	}
 
-Damit man obige Klasse starten kann müssen noch folgende Dateien angelegt werden:
+Damit man obige Klasse starten kann mÃ¼ssen noch folgende Dateien angelegt werden:
 
 - Sourcefolder **src/main/resources**
 - darin die Dateien banner.txt und favicon.ico
-- **banner.txt** enthält bspw. einfach "Tankstellen App". Das ist der Text der beim Hochfahren der Webapp in der Console angezeigt wird. Tipp: eine größere Schriftart mittels [ASCII Generator](http://www.network-science.de/ascii) verwenden (bspw. Schriftart Slant).
-- **favicon.ico** kann bspw. eine 16x16 Pixel große PNG-Grafikdatei sein. Diese Datei wird im Browser angezeigt. Falls die Anzeige des favicon beim Bookmarken im Firefox nicht funktioniert: Bookmark löschen und dann Web App und Firefox beenden und neu starten.
-- Außerdem die Datei **AppConfig.properties** auf gleicher Ebene wie build.gradle. Sie muss **port=8008** enthalten.
+- **banner.txt** enthÃ¤lt bspw. einfach "Tankstellen App". Das ist der Text der beim Hochfahren der Webapp in der Console angezeigt wird. Tipp: eine grÃ¶ÃŸere Schriftart mittels [ASCII Generator](http://www.network-science.de/ascii) verwenden (bspw. Schriftart Slant).
+- **favicon.ico** kann bspw. eine 16x16 Pixel groÃŸe PNG-Grafikdatei sein. Diese Datei wird im Browser angezeigt. Falls die Anzeige des favicon beim Bookmarken im Firefox nicht funktioniert: Bookmark lÃ¶schen und dann Web App und Firefox beenden und neu starten.
+- AuÃŸerdem die Datei **AppConfig.properties** auf gleicher Ebene wie build.gradle. Sie muss **port=8008** enthalten.
 
-Nun kann man [http://localhost:8008/rest/_ping](http://localhost:8008/rest/_ping) aufrufen. Es wird "pong" im Browser angezeigt. Die Web App läuft.
+Nun kann man [http://localhost:8008/rest/_ping](http://localhost:8008/rest/_ping) aufrufen. Es wird "pong" im Browser angezeigt. Die Web App lÃ¤uft.
 
-Vor jedem Deployment-in-production soll die Versionsnummer hochgezählt werden. Die Versionsnummer wird beim Hochfahren der App in der Console angezeigt und bietet somit die Kontrolle, ob wirklich die neueste App aktiv ist.
+Vor jedem Deployment-in-production soll die Versionsnummer hochgezÃ¤hlt werden. Die Versionsnummer wird beim Hochfahren der App in der Console angezeigt und bietet somit die Kontrolle, ob wirklich die neueste App aktiv ist.
 
 ## Model
 
-Bevor die Startseite samit Login angelegt wird, müssen noch Model Dateien angelegt werden.
+Bevor die Startseite samit Login angelegt wird, mÃ¼ssen noch Model Dateien angelegt werden.
 
 	package github.soltaufintel.tankstellen.model;
 	
@@ -124,9 +124,9 @@ Bevor die Startseite samit Login angelegt wird, müssen noch Model Dateien angele
 		private String bezeichnung;
 	// Getter/Setter...
 
-Best-practise in der modernen Entwicklung ist es, eine GUID als Primary key zu verwenden. Das id-Attribut ist also vom Typ String. Da die Tankstellen benutzerspezifisch erfasst werden sollen, benötigen wir eine userId, ebenfalls vom Typ String da es ein Foreign key ist. Danach stehen die eigentlichen Nutzdaten.
+Best-practise in der modernen Entwicklung ist es, eine GUID als Primary key zu verwenden. Das id-Attribut ist also vom Typ String. Da die Tankstellen benutzerspezifisch erfasst werden sollen, benÃ¶tigen wir eine userId, ebenfalls vom Typ String da es ein Foreign key ist. Danach stehen die eigentlichen Nutzdaten.
 
-Als weitere Klasse benötigen wir das DAO:
+Als weitere Klasse benÃ¶tigen wir das DAO:
 
 	package github.soltaufintel.tankstellen.model;
 	
@@ -148,17 +148,20 @@ Die database Variable fehlt noch in der App-Klasse:
 	
 		@Override
 		protected void initDatabase() {
-			database = new Database(config.get("dbhost", "localhost"), config.get("dbname", DBNAME),
-					config.get("dbuser"), config.get("dbpw"), Tankstelle.class);
+			database = new Database(config.get("dbhost", "localhost"),
+					config.get("dbname", DBNAME),
+					config.get("dbuser"), config.get("dbpw"),
+					Tankstelle.class);
 		}
 		
 		@Override
 		protected String getDatabaseInfo() {
-			return "MongoDB database: " + config.get("dbname", DBNAME) + "@" + config.get("dbhost", "localhost")
+			return "MongoDB database: " + config.get("dbname", DBNAME)
+				+ "@" + config.get("dbhost", "localhost")
 				+ (config.get("dbpw") == null ? "" : " with password");
 		}
 
-Sofern MongoDB auf dem EntwicklungsPC läuft, funktioniert das Ganze schon. In-production müssen jedoch Angaben in der AppConfig.properties gemacht werden, da hier die MongoDB-Datenbank passwortgeschützt sein sollte.
+Sofern MongoDB auf dem EntwicklungsPC lÃ¤uft, funktioniert das Ganze schon. In-production mÃ¼ssen jedoch Angaben in der AppConfig.properties gemacht werden, da hier die MongoDB-Datenbank passwortgeschÃ¼tzt sein sollte.
 
 ## Test
 
@@ -166,7 +169,7 @@ Wer's nicht glaubt, kann einen kleinen JUnit Testcase schreiben. Hierzu muss in 
 
 		testCompile 'junit:junit:4.12' 
 
-eingetragen werden und dann der Buildbefehl eclipse ausgeführt werden und das Project refresht werden. Anschließend fehlt noch der Sourcefolder src/test/java.
+eingetragen werden und dann der Buildbefehl eclipse ausgefÃ¼hrt werden und das Project refresht werden. AnschlieÃŸend fehlt noch der Sourcefolder src/test/java.
 
 TankstellenApp muss um diese Methode erweitert werden:
 
@@ -208,23 +211,23 @@ Der Testcase sieht dann so aus:
 		}
 	}
 
-Ein paar Details zur Belegung des Id-Feldes: Mit **genId()** wird eine neue GUID erzeugt. Diese besteht aus dem Zeichensatz 0-9A-F und ist 32 Zeichen lang. Für die Verwendung in einer URL etwas unschön. Daher gibt es noch die **code6()** Methode, welche aus der GUID einen 6 Zeichen langen String mit Zeichensatz 0-9A-Z macht.
+Ein paar Details zur Belegung des Id-Feldes: Mit **genId()** wird eine neue GUID erzeugt. Diese besteht aus dem Zeichensatz 0-9A-F und ist 32 Zeichen lang. FÃ¼r die Verwendung in einer URL etwas unschÃ¶n. Daher gibt es noch die **code6()** Methode, welche aus der GUID einen 6 Zeichen langen String mit Zeichensatz 0-9A-Z macht.
 
-Nach der Ausführung des Testcases ist ein Datensatz in der MongoDB. Dies können wir mit den folgenden Befehlen in einer DOS-Box überprüfen:
+Nach der AusfÃ¼hrung des Testcases ist ein Datensatz in der MongoDB. Dies kÃ¶nnen wir mit den folgenden Befehlen in einer DOS-Box Ã¼berprÃ¼fen:
 
 	mongo tankstellen
 		db.Tankstelle.find()
-		db.Tankstelle.remove({})   // löscht alle Tankstellen
+		db.Tankstelle.remove({})   // lÃ¶scht alle Tankstellen
 		exit
 
 ## Anmeldeseite
 
-Nun wird der src/main/resources Ordner bestückt. Im Ordner templates liegen alle Vorlagen. Im Ordner web liegen statische Dateien, die per HTTP erreichbar sein sollen.
+Nun wird der src/main/resources Ordner bestÃ¼ckt. Im Ordner templates liegen alle Vorlagen. Im Ordner web liegen statische Dateien, die per HTTP erreichbar sein sollen.
 
 Wir brauchen aus -$$TODO- folgende Ordner bzw. Dateien:
 
 - templates/master.html (In dieser Datei muss der Programmname "Tankstellen" eingetragen werden.)
-- templates/menu.html (In dieser Datei muss ggf. das Menü angepasst werden. [Iconnamen](https://blackrockdigital.github.io/startbootstrap-sb-admin-2/pages/icons.html))
+- templates/menu.html (In dieser Datei muss ggf. das MenÃ¼ angepasst werden. [Iconnamen](https://blackrockdigital.github.io/startbootstrap-sb-admin-2/pages/icons.html))
 - web/bootstrap
 - web/bootstrap/fonts
 - web/fontawesome
@@ -250,7 +253,7 @@ Wir brauchen aus -$$TODO- folgende Ordner bzw. Dateien:
 		
 		#end
 
-Durch Hinzufügen von
+Durch HinzufÃ¼gen von
 	
 		@Override
 		protected void init() {
@@ -260,13 +263,13 @@ Durch Hinzufügen von
 					new RememberMeInMongoDB(database));
 		}
 
-in TankstellenApp verzweigt der Aufruf von [http://localhost:8008](http://localhost:8008) nun auf die Anmeldeseite login.html. Noch funktioniert die Anmeldung via Facebook nicht, aber es wird bereits das Bootstrap Theme **SB Admin 2** angezeigt, welches auch auf dem Smartphone schön aussieht.
+in TankstellenApp verzweigt der Aufruf von [http://localhost:8008](http://localhost:8008) nun auf die Anmeldeseite login.html. Noch funktioniert die Anmeldung via Facebook nicht, aber es wird bereits das Bootstrap Theme **SB Admin 2** angezeigt, welches auch auf dem Smartphone schÃ¶n aussieht.
 
 ## Facebook-Login
 
-Damit keine eigene Benutzerverwaltung entwickelt werden musste und Benutzer sich nicht ständig für jede App registrieren müssen, wurde ein Facebook-Login in Maja implementiert. Ebenso ein Google-Login für Leute, die nicht auf Facebook sind. Die Logintechnik basiert auf **Scribejava**, was das **OAuth-Protokoll** implementiert. Für jede Web App muss man im Developer Center von [Facebook](https://developers.facebook.com) (bzw. [Google API Console](https://console.developers.google.com)) eine App und deren Development/Production-URLs anlegen. Die [Einrichtung](Facebook-login_de) ist jedes Mal ein wenig tricky, da die Bedienung nicht sooo einfach ist (viele Menüs und Informationen). Ergebnis der Einrichtung ist jeweils eine App-ID (Key) und ein App-Geheimcode (Secret).
+Damit keine eigene Benutzerverwaltung entwickelt werden musste und Benutzer sich nicht stÃ¤ndig fÃ¼r jede App registrieren mÃ¼ssen, wurde ein Facebook-Login in Maja implementiert. Ebenso ein Google-Login fÃ¼r Leute, die nicht auf Facebook sind. Die Logintechnik basiert auf **Scribejava**, was das **OAuth-Protokoll** implementiert. FÃ¼r jede Web App muss man im Developer Center von [Facebook](https://developers.facebook.com) (bzw. [Google API Console](https://console.developers.google.com)) eine App und deren Development/Production-URLs anlegen. Die [Einrichtung](Facebook-login_de) ist jedes Mal ein wenig tricky, da die Bedienung nicht sooo einfach ist (viele MenÃ¼s und Informationen). Ergebnis der Einrichtung ist jeweils eine App-ID (Key) und ein App-Geheimcode (Secret).
 
-Für Facebook sind diese Angaben in der AppConfig.properties notwendig:
+FÃ¼r Facebook sind diese Angaben in der AppConfig.properties notwendig:
 
 	host = http://localhost:8008
 	facebook.key=
@@ -282,11 +285,11 @@ und bei Google diese:
 	google.url=https://www.googleapis.com/plus/v1/people/me
 	google.state=
 
-Hinter state steht ein frei einzugebender geheimer Text. Am besten verwendet man für den Text nur Buchstaben ohne Umlaute, Ziffern und keine Leerzeichen. Unterstrich, Minus- und Ausrufezeichen sind okay. Die Web App gibt den geheimen state an den Login Service (Facebook oder Google). Der Login Service führt ggf. den Login aus und ruft eine Callback-URL der Web App auf. Diese URL enthält dann den state. Maja-auth stellt so sicher, dass der Callback rechtens ist. Die Callback-URL wird mittels Config-Parameter "host" gebildet. Dieser Parameter unterscheidet sich also auf dem Entwicklungsrechner und auf dem Production-Server.
+Hinter state steht ein frei einzugebender geheimer Text. Am besten verwendet man fÃ¼r den Text nur Buchstaben ohne Umlaute, Ziffern und keine Leerzeichen. Unterstrich, Minus- und Ausrufezeichen sind okay. Die Web App gibt den geheimen state an den Login Service (Facebook oder Google). Der Login Service fÃ¼hrt ggf. den Login aus und ruft eine Callback-URL der Web App auf. Diese URL enthÃ¤lt dann den state. Maja-auth stellt so sicher, dass der Callback rechtens ist. Die Callback-URL wird mittels Config-Parameter "host" gebildet. Dieser Parameter unterscheidet sich also auf dem Entwicklungsrechner und auf dem Production-Server.
 
-Man kann übrigens im Facebook Developer Center **Testuser** generieren, um so den Login auch mit anderen Usern zu testen.
+Man kann Ã¼brigens im Facebook Developer Center **Testuser** generieren, um so den Login auch mit anderen Usern zu testen.
 
-Maja-auth ist so gebaut, dass wenn eine Seite X angefordert wird und man nicht eingeloggt ist, erst die Anmeldeseite der App erscheint. Nach dem Klicken auf den Facebook-Button zeigt Facebook möglicherweise eine eigene Loginseite an. Nach erfolgreichen Login wird Seite X angezeigt.
+Maja-auth ist so gebaut, dass wenn eine Seite X angefordert wird und man nicht eingeloggt ist, erst die Anmeldeseite der App erscheint. Nach dem Klicken auf den Facebook-Button zeigt Facebook mÃ¶glicherweise eine eigene Loginseite an. Nach erfolgreichen Login wird Seite X angezeigt.
 
 ## Index
 
@@ -304,7 +307,7 @@ Zu Beginn ist die TankstellenApp-Klasse um folgende Methode zu erweitern:
 
 In der AppConfig.properties ist noch development=true einzutragen. Auf dem Webserver ist dieser Wert dann auf false zu setzen.
 
-Und die TankstelleDAO benötigt folgenden Code:
+Und die TankstelleDAO benÃ¶tigt folgenden Code:
 
 	public List<Tankstelle> findByUser(String userId) {
 		List<Tankstelle> list = ds.createQuery(Tankstelle.class)
@@ -337,7 +340,7 @@ Zu der Klasse github.soltaufintel.tankstellen**.pages.Index** wird im templates 
 	</div></div>
 	#end
 
-Die Index-Klasse erbt von Action. In ihrer execute() Methode werden die Daten per DAO geladen und mittels put() ans Template übergeben.
+Die Index-Klasse erbt von Action. In ihrer execute() Methode werden die Daten per DAO geladen und mittels put() ans Template Ã¼bergeben.
 
 	public class Index extends Action {
 		protected void execute() {
@@ -358,57 +361,57 @@ eingebunden.
 
 ### Login testen und die Option auth
 
-Wenn die Indexseite fertig ist, kann auch der Facebook-Login getestet werden. Und ebenso die Abmelden Funktion. Der Login lässt sich mit dem AppConfig-Parameter auth=false deaktivieren. Dies ist für den In-Production-Mode natürlich nicht zu empfehlen.
+Wenn die Indexseite fertig ist, kann auch der Facebook-Login getestet werden. Und ebenso die Abmelden Funktion. Der Login lÃ¤sst sich mit dem AppConfig-Parameter auth=false deaktivieren. Dies ist fÃ¼r den In-Production-Mode natÃ¼rlich nicht zu empfehlen.
 
 ## Neu
 
-Ähnlich verhält es sich für die Neu-Funktion. Zu der Neu-Klasse, die von Action erbt und nur eine leere Methode enthält, gibt es eine neu.html Datei. routes wird so erweitert:
+Ã„hnlich verhÃ¤lt es sich fÃ¼r die Neu-Funktion. Zu der Neu-Klasse, die von Action erbt und nur eine leere Methode enthÃ¤lt, gibt es eine neu.html Datei. routes wird so erweitert:
 
 		_get("/neu", Neu.class);
 		_get("/speichern", Speichern.class);
 
-Wenn der Anwender auf den Submit-Button klickt, wird die URL "/speichern" aufgerufen. Die Speichern-Klasse erbt lediglich von ActionBase und in ihrer run() Methode werden die Daten mittels req.queryParams("feldname") geholt, validiert und in die Datenbank geschrieben. Anschließend wird ein Redirect auf die Index-Page durchgeführt.
+Wenn der Anwender auf den Submit-Button klickt, wird die URL "/speichern" aufgerufen. Die Speichern-Klasse erbt lediglich von ActionBase und in ihrer run() Methode werden die Daten mittels req.queryParams("feldname") geholt, validiert und in die Datenbank geschrieben. AnschlieÃŸend wird ein Redirect auf die Index-Page durchgefÃ¼hrt.
 
 		res.redirect("/");
 		return "";
 
 ## Bearbeiten
 
-Die Bearbeiten-Funktionalität besteht ebenfalls aus eine Action-Klasse Bearbeiten und einer ActionBase-Klasse BearbeitenSpeichern. Die URL enthalten hier aber den Platzhalter :id für den Tankstellen Primary Key.
+Die Bearbeiten-FunktionalitÃ¤t besteht ebenfalls aus eine Action-Klasse Bearbeiten und einer ActionBase-Klasse BearbeitenSpeichern. Die URL enthalten hier aber den Platzhalter :id fÃ¼r den Tankstellen Primary Key.
 
 		_get("/tankstelle/:id", Bearbeiten.class);
 		_get("/tankstellespeichern/:id", BearbeitenSpeichern.class);
 
 Die URL kann nach der Id noch den Tankstellennamen enthalten. Wir erhalten so eine sprechendere URL, Beispiel: http://tankstellen.servername.de/tankstelle/oe94zh/aral-berlin
 
-## Löschen
+## LÃ¶schen
 
 		_get("/loeschen/:id", Loeschen.class);
 
-Die Löschen Funktion erbt einfach von ActionBase. In ihrer run() Methode wird geprüft, ob die Tankstelle mit der Id gelöscht werden darf, das Objekt gemerkt und dann aus der DB gelöscht. In der GUI erfolgt vor dem Löschen keine Sicherheitsabfrage. Es ist moderner dann auf der Index-Page einen "Löschen rückgängig" Button anzubieten. Dafür ist das zuvor gemerkte Objekt.
+Die LÃ¶schen Funktion erbt einfach von ActionBase. In ihrer run() Methode wird geprÃ¼ft, ob die Tankstelle mit der Id gelÃ¶scht werden darf, das Objekt gemerkt und dann aus der DB gelÃ¶scht. In der GUI erfolgt vor dem LÃ¶schen keine Sicherheitsabfrage. Es ist moderner dann auf der Index-Page einen "LÃ¶schen rÃ¼ckgÃ¤ngig" Button anzubieten. DafÃ¼r ist das zuvor gemerkte Objekt.
 
 ## Erstmalige Installation
 
 ab hier UNDER CONSTRUCTION
 
-Auf dem Production-Server ist in einem neuen Ordner tankstellen die Datei AppConfig.properties anzulegen. Man kann dafür bspw. den Editor nano verwenden.
+Auf dem Production-Server ist in einem neuen Ordner tankstellen die Datei AppConfig.properties anzulegen. Man kann dafÃ¼r bspw. den Editor nano verwenden.
 
-Für die erstmalige Installation ist eine passwortgeschützte MongoDB-Datenbank auf dem Production-Server anzulegen. Die Zugangsdaten sind in o.g. AppConfig-Datei einzutragen.
+FÃ¼r die erstmalige Installation ist eine passwortgeschÃ¼tzte MongoDB-Datenbank auf dem Production-Server anzulegen. Die Zugangsdaten sind in o.g. AppConfig-Datei einzutragen.
 
 In der AppConfig-Datei sind ebenfalls die Facebook-Login-Daten einzutragen. Der host-Eintrag muss ebenfalls angepasst werden.
 
-**OceanGround** ist (m)ein (noch nicht veröffentliches Maja-basiertes) Docker-Web-Tool für die einfache Aktualisierung von Docker Containern. OceanGround ist um die Parameter für die Tankstellen-App zu erweitern.
+**OceanGround** ist (m)ein (noch nicht verÃ¶ffentliches Maja-basiertes) Docker-Web-Tool fÃ¼r die einfache Aktualisierung von Docker Containern. OceanGround ist um die Parameter fÃ¼r die Tankstellen-App zu erweitern.
 
-Für das erste Deployment ist der Buildbefehl "full build" auszuführen. Das Ergebnis sind die Docker Images tankstellen und tankstellenbase, welche auf den Production-Server hochgeladen wurden. Der Upload von tankstellenbase dauert relativ lange, da das Image recht groß ist. Mit dem tankstellen Button in OceanGround kann nun der Docker Container live gesetzt werden. Einen kurzen Moment später kann man den Container in OceanGround anschauen und über http die App aufrufen.
+FÃ¼r das erste Deployment ist der Buildbefehl "full build" auszufÃ¼hren. Das Ergebnis sind die Docker Images tankstellen und tankstellenbase, welche auf den Production-Server hochgeladen wurden. Der Upload von tankstellenbase dauert relativ lange, da das Image recht groÃŸ ist. Mit dem tankstellen Button in OceanGround kann nun der Docker Container live gesetzt werden. Einen kurzen Moment spÃ¤ter kann man den Container in OceanGround anschauen und Ã¼ber http die App aufrufen.
 
 ## Deployment
 
-Nach jeder Aktualisierung der App ist der Buildbefehl "build+push" auszuführen. Die Verarbeitung dauert unter 1 Minute. Über den tankstellen Button in OceanGround kann anschließend das Update live gesetzt werden. Dazu wird der alte Container gelöscht und ein Container aus dem neuen Image gestartet.
+Nach jeder Aktualisierung der App ist der Buildbefehl "build+push" auszufÃ¼hren. Die Verarbeitung dauert unter 1 Minute. Ãœber den tankstellen Button in OceanGround kann anschlieÃŸend das Update live gesetzt werden. Dazu wird der alte Container gelÃ¶scht und ein Container aus dem neuen Image gestartet.
 
 ## Der Clou
 
-Der Clou dieses cleveren Build-Deployment-Prozesses ist es, dass das tankstellenbase-Image alle dependent JARs enthält. Das tankstellen-Image enthält aber lediglich die tankstellen-JAR; ist also sehr schlank. Das macht das Hochladen auf den Production-Server rasend schnell. Und das funktioniert in der Praxis auch fast immer, da nur selten weitere JARs hinzugefügt werden. Denn nur dann muss ein "full build" durchgeführt werden. Das tankstellen-Image basiert auf dem tankstellenbase-Image. Man macht sich hier also das Layer-Prinzip von Docker zunutze.
+Der Clou dieses cleveren Build-Deployment-Prozesses ist es, dass das tankstellenbase-Image alle dependent JARs enthÃ¤lt. Das tankstellen-Image enthÃ¤lt aber lediglich die tankstellen-JAR; ist also sehr schlank. Das macht das Hochladen auf den Production-Server rasend schnell. Und das funktioniert in der Praxis auch fast immer, da nur selten weitere JARs hinzugefÃ¼gt werden. Denn nur dann muss ein "full build" durchgefÃ¼hrt werden. Das tankstellen-Image basiert auf dem tankstellenbase-Image. Man macht sich hier also das Layer-Prinzip von Docker zunutze.
 
-Damals hatte ich nur die geänderten Sourcen ins Gitlab meines Production-Servers gepusht - was natürlich sehr schnell war - und hatte dort Build (als Fat-JAR) und Docker-Image-Build von Gitlab ausführen lassen. Da die Jiffybox aber im Vergleich zu meinem Entwicklungsrechner recht lahm ist, dauerte das zu lange. Ich bin dann von dem Fat-JAR-Ansatz weg gegangen und habe wieder das gute alte Application-Plugin von Gradle verwendet. Damit gab es nur separate JARs. Diese wurden als .tar file gebaut. Ein .tar hat wieder den Clou, dass es automatisch in den root Ordner des Containers entpackt wird. In der tankstellenbase-Dateistruktur ohne tankstellen.jar kommt dann das Docker-Layer des tankstellen-Image mit der tankstellen.jar hinzu. Im Container wird stets das Script "/tankstellen/bin/tankstellen" ausgeführt.
+Damals hatte ich nur die geÃ¤nderten Sourcen ins Gitlab meines Production-Servers gepusht - was natÃ¼rlich sehr schnell war - und hatte dort Build (als Fat-JAR) und Docker-Image-Build von Gitlab ausfÃ¼hren lassen. Da die Jiffybox aber im Vergleich zu meinem Entwicklungsrechner recht lahm ist, dauerte das zu lange. Ich bin dann von dem Fat-JAR-Ansatz weg gegangen und habe wieder das gute alte Application-Plugin von Gradle verwendet. Damit gab es nur separate JARs. Diese wurden als .tar file gebaut. Ein .tar hat wieder den Clou, dass es automatisch in den root Ordner des Containers entpackt wird. In der tankstellenbase-Dateistruktur ohne tankstellen.jar kommt dann das Docker-Layer des tankstellen-Image mit der tankstellen.jar hinzu. Im Container wird stets das Script "/tankstellen/bin/tankstellen" ausgefÃ¼hrt.
 
-Durch diese Vorgehensweise entstehen bei jedem Update Docker-Image-Leichen. Ganz normal. Diese kann man mit OceanGround wegräumen.
+Durch diese Vorgehensweise entstehen bei jedem Update Docker-Image-Leichen. Ganz normal. Diese kann man mit OceanGround wegrÃ¤umen.
