@@ -4,7 +4,7 @@ Voraussetzung: man ist bei Facebook eingeloggt
 
 https://developers.facebook.com/
 
-oben rechts "Meine Apps" > Neue App hinzufügen
+oben rechts "Meine Apps" > Neue App hinzufÃ¼gen
 
 Anzeigename: tankstellen
 
@@ -12,13 +12,15 @@ App-ID erstellen Button klicken
 
 Dashboard
 
-Dort steht nun die App-ID und der App-Geheimcode. Diese müssen als facebook.key und facebook.secret in die AppConfig.properties eingetragen werden.
+Dort steht nun die App-ID und der App-Geheimcode. Diese mÃ¼ssen als facebook.key und facebook.secret in die AppConfig.properties eingetragen werden.
 
 Facebook Login
 
-Gültige OAuth Redirect URIs: z.B. http://localhost:8080/ eintragen. Später wenn die Webapp im Internet ist, muss man auch die Webapp URL eintragen.
+GÃ¼ltige OAuth Redirect URIs: z.B. http://localhost:8080/ eintragen. SpÃ¤ter wenn die Webapp im Internet ist, muss man auch die Webapp URL eintragen.
 
-unten rechts nicht vergessen: Änderungen speichern
+'Strict-Modus fÃ¼r Redirect URIs verwenden' ist deaktiviert
+
+unten rechts nicht vergessen: Ã„nderungen speichern
 
 ## Troubleshooting
 
@@ -28,4 +30,4 @@ Voraussetzung: man ist bei Google eingeloggt
 
 Google API Console: https://console.developers.google.com
 
-Die weitere Bedienung ist etwas schwieriger als bei Facebook, aber so ähnlich.
+Die weitere Bedienung ist etwas schwieriger als bei Facebook, aber so Ã¤hnlich.
