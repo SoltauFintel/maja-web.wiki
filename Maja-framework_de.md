@@ -400,7 +400,7 @@ Für die erstmalige Installation ist eine passwortgeschützte MongoDB-Datenbank 
 
 In der AppConfig-Datei sind ebenfalls die Facebook-Login-Daten einzutragen. Der host-Eintrag muss ebenfalls angepasst werden.
 
-**OceanGround** ist (m)ein (noch nicht veröffentliches Maja-basiertes) Docker-Web-Tool für die einfache Aktualisierung von Docker Containern. OceanGround ist um die Parameter für die Tankstellen-App zu erweitern.
+[OceanGround](https://github.com/SoltauFintel/oceanground) ist (m)ein Docker-Web-Tool für die einfache Aktualisierung von Docker Containern. OceanGround ist um die Parameter für die Tankstellen-App zu erweitern.
 
 Für das erste Deployment ist der Buildbefehl "full build" auszuführen. Das Ergebnis sind die Docker Images tankstellen und tankstellenbase, welche auf den Production-Server hochgeladen wurden. Der Upload von tankstellenbase dauert relativ lange, da das Image recht groß ist. Mit dem tankstellen Button in OceanGround kann nun der Docker Container live gesetzt werden. Einen kurzen Moment später kann man den Container in OceanGround anschauen und über http die App aufrufen.
 
