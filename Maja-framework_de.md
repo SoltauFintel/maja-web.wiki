@@ -26,7 +26,7 @@ Maja Web Apps laufen gewöhnlich produktiv auf einem Linux Server (z.B. domainfa
 
 ## Maja Entwicklung erklärt
 
-Statt einer klassischen Dokumentation beschreibe ich nun die Entwicklung einer Web App mit Maja. Unsere erste Web App "tankstellen" soll einen Facebook-Login inkl. Remember-Me-Funktion anbieten. Dafür wird auch die MongoDB benötigt. Die Beispiel-App soll Tankstellennummern und -bezeichnungen verwalten. Die Sourcefiles der fertigen tankstellen-App sind unter -$$TODO- einzusehen.
+Statt einer klassischen Dokumentation beschreibe ich nun die Entwicklung einer Web App mit Maja. Unsere erste Web App "tankstellen" soll einen Facebook-Login inkl. Remember-Me-Funktion anbieten. Dafür wird auch die MongoDB benötigt. Die Beispiel-App soll Tankstellennummern und -bezeichnungen verwalten. Die Sourcefiles der fertigen tankstellen-App sind unter [Github](https://github.com/SoltauFintel/tankstellen) einzusehen.
 
 Vorbedingungen:
 - Kenntnisse bzgl. Java 8, Gradle, Eclipse
@@ -224,7 +224,7 @@ Nach der Ausführung des Testcases ist ein Datensatz in der MongoDB. Dies könne
 
 Nun wird der src/main/resources Ordner bestückt. Im Ordner templates liegen alle Vorlagen. Im Ordner web liegen statische Dateien, die per HTTP erreichbar sein sollen.
 
-Wir brauchen aus -$$TODO- folgende Ordner bzw. Dateien:
+Wir brauchen aus [github/tankstellen](https://github.com/SoltauFintel/tankstellen) folgende Ordner bzw. Dateien:
 
 - templates/master.html (In dieser Datei muss der Programmname "Tankstellen" eingetragen werden.)
 - templates/menu.html (In dieser Datei muss ggf. das Menü angepasst werden. [Iconnamen](https://blackrockdigital.github.io/startbootstrap-sb-admin-2/pages/icons.html))
