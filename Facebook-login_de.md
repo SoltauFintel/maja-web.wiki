@@ -22,7 +22,6 @@ Gültige OAuth Redirect URIs: z.B. http://localhost:8080/ eintragen. Später wen
 
 unten rechts nicht vergessen: Änderungen speichern
 
-## Troubleshooting
 
 # Google Login
 
