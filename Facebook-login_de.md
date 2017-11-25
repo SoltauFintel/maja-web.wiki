@@ -44,3 +44,7 @@ Autorisierte Weiterleitungs URL: http://{host}:{port}/google/callback
 Erstellen.
 
 Key und Secret werden nun angezeigt. Kopieren und in die AppConfig.properties eintragen.
+
+Dashboard. APIS und Dienste aktivieren. "Identity Toolkit API" suchen, auswählen und aktivieren.
+
+Dashboard. APIS und Dienste aktivieren. "Google+ API" suchen, auswählen und aktivieren.
