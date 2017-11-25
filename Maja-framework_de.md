@@ -17,7 +17,7 @@ Maja Web Apps laufen gewöhnlich produktiv auf einem Linux Server (z.B. domainfa
 
 - Basis Framework: [Spark](http://sparkjava.com)
 - Templates: Apache Velocity
-- Login: [Scribejava](https://github.com/scribejava/scribejava), implementiert sind derzeit ein [Facebook](https://developers.facebook.com)- und ein [Google](https://developers.google.com)-Login
+- Login: [Scribejava](https://github.com/scribejava/scribejava), implementiert sind derzeit ein [Facebook](https://developers.facebook.com)- und ein [Google](https://console.developers.google.com)-Login
 - Logging: [Tinylog](http://www.tinylog.org)
 - Build und Deployment: [Gradle](https://gradle.org) und [Docker](https://www.docker.com)
 - Responsive Web Design: [Bootstrap](http://holdirbootstrap.de)
@@ -267,7 +267,7 @@ in TankstellenApp verzweigt der Aufruf von [http://localhost:8008](http://localh
 
 ## Facebook-Login
 
-Damit keine eigene Benutzerverwaltung entwickelt werden musste und Benutzer sich nicht ständig für jede App registrieren müssen, wurde ein Facebook-Login in Maja implementiert. Ebenso ein Google-Login für Leute, die nicht auf Facebook sind. Die Logintechnik basiert auf **Scribejava**, was das **OAuth-Protokoll** implementiert. Für jede Web App muss man im Developer Center von [Facebook](https://developers.facebook.com) (bzw. [Google API Console](https://console.developers.google.com)) eine App und deren Development/Production-URLs anlegen. Die [Einrichtung](Facebook-login_de) ist jedes Mal ein wenig tricky, da die Bedienung nicht sooo einfach ist (viele Menüs und Informationen). Ergebnis der Einrichtung ist jeweils eine App-ID (Key) und ein App-Geheimcode (Secret).
+Damit keine eigene Benutzerverwaltung entwickelt werden musste und Benutzer sich nicht ständig für jede App registrieren müssen, wurde ein Facebook-Login in Maja implementiert. Ebenso ein Google-Login für Leute, die nicht auf Facebook sind. Die Logintechnik basiert auf **Scribejava**, was das **OAuth-Protokoll** implementiert. Für jede Web App muss man im Developer Center von [Facebook](https://developers.facebook.com) (bzw. [Google API Console](https://console.developers.google.com)) eine App und deren Development/Production-URLs anlegen. Die Einrichtung für [Facebook](Facebook-login_de) und [Google](Google-login_de) ist jedes Mal ein wenig tricky, da die Bedienung nicht sooo einfach ist (viele Menüs und Informationen). Ergebnis der Einrichtung ist jeweils eine App-ID (Key) und ein App-Geheimcode (Secret).
 
 Für Facebook sind diese Angaben in der AppConfig.properties notwendig:
 
