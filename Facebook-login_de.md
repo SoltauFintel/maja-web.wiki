@@ -45,8 +45,6 @@ Erstellen.
 
 Key und Secret werden nun angezeigt. Kopieren und in die AppConfig.properties eintragen.
 
-Dashboard. APIS und Dienste aktivieren. "Identity Toolkit API" suchen, auswählen und aktivieren.
-
 Dashboard. APIS und Dienste aktivieren. "Google+ API" suchen, auswählen und aktivieren.
 
 Dann am besten noch 1-2 Minuten warten.
