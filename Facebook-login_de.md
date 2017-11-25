@@ -37,6 +37,8 @@ Zustimmungsbildschirm konfigurieren. Produktname eingeben. Speichern.
 
 Webanwendung auswählen. Name eingeben.
 
+Autorisierte Weiterleitungs URL: http://localhost:{port}/google/callback
+
 Autorisierte Weiterleitungs URL: http://{host}:{port}/google/callback
 
 Erstellen.
