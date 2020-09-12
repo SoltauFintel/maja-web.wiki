@@ -267,6 +267,8 @@ in TankstellenApp verzweigt der Aufruf von [http://localhost:8008](http://localh
 
 ## Facebook-Login
 
+WICHTIG: Das mit dem Facebook- und Google-Login ist überholt. Seitdem Facebook auf https umgestellt hat, funktioniert das nicht mehr.
+
 Damit keine eigene Benutzerverwaltung entwickelt werden musste und Benutzer sich nicht ständig für jede App registrieren müssen, wurde ein Facebook-Login in Maja implementiert. Ebenso ein Google-Login für Leute, die nicht auf Facebook sind. Die Logintechnik basiert auf **Scribejava**, was das **OAuth-Protokoll** implementiert. Für jede Web App muss man im Developer Center von [Facebook](https://developers.facebook.com) (bzw. [Google API Console](https://console.developers.google.com)) eine App und deren Development/Production-URLs anlegen. Die Einrichtung für [Facebook](Facebook-login_de) und [Google](Google-login_de) ist jedes Mal ein wenig tricky, da die Bedienung nicht sooo einfach ist (viele Menüs und Informationen). Ergebnis der Einrichtung ist jeweils eine App-ID (Key) und ein App-Geheimcode (Secret).
 
 Für Facebook sind diese Angaben in der AppConfig.properties notwendig:
